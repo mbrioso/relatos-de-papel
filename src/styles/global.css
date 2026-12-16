@@ -653,3 +653,49 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+.pagination-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.pagination-summary {
+  font-size: 0.92rem;
+  opacity: 0.85;
+}
+
+.pagination-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.pagination-btn {
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.pagination-btn.is-active {
+  background: #17365d;
+  color: #ffffff;
+  border-color: #17365d;
+  font-weight: 600;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pagination-dots {
+  padding: 0 0.25rem;
+}

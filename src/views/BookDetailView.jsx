@@ -33,25 +33,25 @@ export default function BookDetailView() {
       <div className="book-detail">
         <div
           className="book-detail__cover"
-          style={{ backgroundColor: book.coverColor }}
+          style={{ backgroundColor: book.coverColor || '#17365d' }}
           aria-hidden="true"
         >
-          <span>{book.genre}</span>
+          <span>{book.genre || book.category}</span>
           <h2>{book.title}</h2>
           <p>{book.author}</p>
         </div>
 
         <div className="book-detail__info">
-          <span className="badge">{book.genre}</span>
+          <span className="badge">{book.genre || book.category}</span>
           <h1>{book.title}</h1>
           <p className="book-detail__author">Por {book.author}</p>
           <p className="book-detail__synopsis">{book.synopsis}</p>
 
           <ul className="book-detail__specs">
-            <li><strong>ISBN:</strong> {book.isbn}</li>
-            <li><strong>Formato:</strong> {book.format}</li>
-            <li><strong>Páginas:</strong> {book.pages}</li>
-            <li><strong>Año:</strong> {book.year}</li>
+            <li><strong>ISBN:</strong> {book.isbn || 'N/D'}</li>
+            <li><strong>Formato:</strong> {book.format || 'Tapa blanda'}</li>
+            <li><strong>Páginas:</strong> {book.pages || 'N/D'}</li>
+            <li><strong>Año:</strong> {book.year || 'N/D'}</li>
             <li><strong>Disponibilidad:</strong> {book.stock} unidades en stock</li>
           </ul>
 
