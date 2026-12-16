@@ -15,11 +15,7 @@ export function useBookSearch(books, pageSize = 12) {
     return books.filter((book) => {
       const matchesCategory =
         selectedCategory === 'Todas' || book.category === selectedCategory;
-      const matchesQuery =
-        !q ||
-        book.title.toLowerCase().includes(q) ||
-        book.author.toLowerCase().includes(q) ||
-        book.id.toLowerCase().includes(q);
+      const matchesQuery = !q || book.title.toLowerCase().includes(q);
       return matchesCategory && matchesQuery;
     });
   }, [books, query, selectedCategory]);
