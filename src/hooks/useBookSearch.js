@@ -2,28 +2,18 @@ import { useState, useMemo, useEffect } from 'react';
 
 export function useBookSearch(books, pageSize = 12) {
   const [query, setQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('Todas');
   const [currentPage, setCurrentPage] = useState(1);
-
-  const categories = useMemo(() => {
-    const unique = new Set(books.map((b) => b.category));
-    return ['Todas', ...Array.from(unique)];
-  }, [books]);
 
   const filteredBooks = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return books.filter((book) => {
-      const matchesCategory =
-        selectedCategory === 'Todas' || book.category === selectedCategory;
-      const matchesQuery = !q || book.title.toLowerCase().includes(q);
-      return matchesCategory && matchesQuery;
-    });
-  }, [books, query, selectedCategory]);
+    if (!q) return books;
+    return books.filter((book) => book.title.toLowerCase().includes(q));
+  }, [books, query]);
 
   // Reiniciar a la página 1 cuando cambian búsqueda o categoría
   useEffect(() => {
     setCurrentPage(1);
-  }, [query, selectedCategory, pageSize]);
+  }, [query, pageSize]);
 
   const totalItems = filteredBooks.length;
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
@@ -43,9 +33,6 @@ export function useBookSearch(books, pageSize = 12) {
   return {
     query,
     setQuery,
-    selectedCategory,
-    setSelectedCategory,
-    categories,
     filteredBooks,
     paginatedBooks,
     currentPage: safePage,
